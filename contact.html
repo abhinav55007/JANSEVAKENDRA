@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact — DigiZone Cyber Cafe</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --neon-cyan: #00f5ff;
+      --neon-green: #39ff14;
+      --dark-bg: #050a0e;
+      --card-bg: #0a1520;
+      --text: #c8e6f5;
+      --accent: #ff6b35;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { background: var(--dark-bg); color: var(--text); font-family: 'Rajdhani', sans-serif; overflow-x: hidden; }
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,245,255,0.015) 2px, rgba(0,245,255,0.015) 4px);
+      pointer-events: none; z-index: 9999;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1rem 2rem;
+      background: rgba(5,10,14,0.92); backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(0,245,255,0.2);
+    }
+    .logo { font-family: 'Orbitron', monospace; font-size: 1.4rem; font-weight: 900; color: var(--neon-cyan); text-shadow: 0 0 20px var(--neon-cyan); letter-spacing: 2px; text-decoration: none; }
+    .logo span { color: var(--accent); }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a { color: var(--text); text-decoration: none; font-size: 1rem; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; transition: color 0.3s, text-shadow 0.3s; }
+    .nav-links a:hover, .nav-links a.active { color: var(--neon-cyan); text-shadow: 0 0 10px var(--neon-cyan); }
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; padding: 5px; }
+    .hamburger span { display: block; width: 25px; height: 2px; background: var(--neon-cyan); }
+
+    /* PAGE HEADER */
+    .page-header {
+      padding: 8rem 2rem 4rem; text-align: center; position: relative; overflow: hidden;
+    }
+    .page-header::before {
+      content: ''; position: absolute; inset: 0;
+      background-image: linear-gradient(rgba(0,245,255,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(0,245,255,0.04) 1px, transparent 1px);
+      background-size: 50px 50px;
+    }
+    .page-header h1 { font-family: 'Orbitron', monospace; font-size: clamp(2rem, 5vw, 3.5rem); font-weight: 900; position: relative; }
+    .page-header h1 span { color: var(--neon-cyan); text-shadow: 0 0 20px var(--neon-cyan); }
+    .page-header p { position: relative; margin-top: 1rem; color: rgba(200,230,245,0.6); font-size: 1.1rem; }
+
+    section { padding: 4rem 2rem; }
+    .max-wrap { max-width: 1100px; margin: 0 auto; }
+
+    /* CONTACT LAYOUT */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: start;
+    }
+
+    /* INFO CARDS */
+    .info-card {
+      background: var(--card-bg);
+      border: 1px solid rgba(0,245,255,0.1);
+      padding: 1.5rem 2rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 1.2rem;
+      margin-bottom: 1.2rem;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.3s, transform 0.3s;
+    }
+    .info-card:hover { border-color: rgba(0,245,255,0.4); transform: translateX(5px); }
+    .info-card::before { content: ''; position: absolute; top: 0; left: 0; width: 3px; height: 100%; background: var(--neon-cyan); }
+    .info-icon { font-size: 2rem; flex-shrink: 0; }
+    .info-text h4 { font-family: 'Orbitron', monospace; font-size: 0.8rem; letter-spacing: 2px; color: var(--neon-cyan); margin-bottom: 0.4rem; }
+    .info-text p, .info-text a { color: rgba(200,230,245,0.8); font-size: 1rem; line-height: 1.6; text-decoration: none; transition: color 0.3s; }
+    .info-text a:hover { color: var(--neon-cyan); }
+
+    /* HOURS TABLE */
+    .hours-table { width: 100%; margin-top: 0.5rem; }
+    .hours-table tr td { padding: 0.3rem 0; font-size: 0.95rem; }
+    .hours-table td:first-child { color: rgba(200,230,245,0.5); width: 140px; }
+    .hours-table td:last-child { color: var(--neon-green); font-weight: 600; }
+
+    /* FORM */
+    .contact-form {
+      background: var(--card-bg);
+      border: 1px solid rgba(0,245,255,0.15);
+      padding: 2.5rem;
+      position: relative;
+    }
+    .contact-form::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, var(--neon-cyan), transparent);
+    }
+    .form-title {
+      font-family: 'Orbitron', monospace;
+      font-size: 1.1rem;
+      color: white;
+      margin-bottom: 2rem;
+      letter-spacing: 1px;
+    }
+    .form-group { margin-bottom: 1.5rem; }
+    .form-group label {
+      display: block;
+      font-size: 0.75rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--neon-cyan);
+      margin-bottom: 0.5rem;
+      font-family: 'Orbitron', monospace;
+    }
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      width: 100%;
+      background: rgba(0,245,255,0.04);
+      border: 1px solid rgba(0,245,255,0.2);
+      color: var(--text);
+      padding: 0.85rem 1rem;
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 1rem;
+      outline: none;
+      transition: border-color 0.3s, box-shadow 0.3s;
+      appearance: none;
+    }
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+      border-color: var(--neon-cyan);
+      box-shadow: 0 0 15px rgba(0,245,255,0.15);
+    }
+    .form-group textarea { resize: vertical; min-height: 120px; }
+    .form-group select option { background: var(--card-bg); }
+
+    .btn-submit {
+      width: 100%;
+      background: var(--neon-cyan);
+      color: var(--dark-bg);
+      border: none;
+      padding: 1rem;
+      font-family: 'Orbitron', monospace;
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 3px;
+      cursor: pointer;
+      transition: all 0.3s;
+      clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+    }
+    .btn-submit:hover { background: var(--neon-green); box-shadow: 0 0 30px rgba(57,255,20,0.5); }
+
+    /* SUCCESS MESSAGE */
+    .success-msg {
+      display: none;
+      background: rgba(57,255,20,0.08);
+      border: 1px solid var(--neon-green);
+      color: var(--neon-green);
+      padding: 1rem 1.5rem;
+      text-align: center;
+      font-family: 'Orbitron', monospace;
+      font-size: 0.85rem;
+      letter-spacing: 2px;
+      margin-top: 1rem;
+    }
+
+    /* MAP PLACEHOLDER */
+    .map-placeholder {
+      background: var(--card-bg);
+      border: 1px solid rgba(0,245,255,0.15);
+      padding: 3rem 2rem;
+      text-align: center;
+      margin-top: 3rem;
+    }
+    .map-placeholder p { color: rgba(200,230,245,0.5); font-size: 0.9rem; margin-top: 0.5rem; }
+    .map-address {
+      font-family: 'Orbitron', monospace;
+      font-size: 1rem;
+      color: var(--neon-cyan);
+      letter-spacing: 1px;
+      margin: 1rem 0;
+    }
+
+    /* FOOTER */
+    footer { background: var(--card-bg); border-top: 1px solid rgba(0,245,255,0.1); padding: 3rem 2rem 1.5rem; text-align: center; }
+    .footer-logo { font-family: 'Orbitron', monospace; font-size: 1.5rem; font-weight: 900; color: var(--neon-cyan); text-shadow: 0 0 15px var(--neon-cyan); margin-bottom: 1rem; }
+    .footer-links { display: flex; justify-content: center; gap: 2rem; list-style: none; margin: 1rem 0; flex-wrap: wrap; }
+    .footer-links a { color: rgba(200,230,245,0.6); text-decoration: none; font-size: 0.9rem; transition: color 0.3s; }
+    .footer-links a:hover { color: var(--neon-cyan); }
+    .footer-copy { color: rgba(200,230,245,0.3); font-size: 0.8rem; margin-top: 1.5rem; letter-spacing: 1px; }
+
+    @media (max-width: 768px) {
+      .hamburger { display: flex; }
+      .nav-links { position: fixed; top: 60px; left: 0; right: 0; background: rgba(5,10,14,0.98); flex-direction: column; align-items: center; padding: 2rem; gap: 1.5rem; border-bottom: 1px solid rgba(0,245,255,0.2); transform: translateY(-110%); transition: transform 0.3s; }
+      .nav-links.open { transform: translateY(0); }
+      .contact-grid { grid-template-columns: 1fr; gap: 2rem; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="logo">DIGI<span>ZONE</span></a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="services.html">Services</a></li>
+    <li><a href="contact.html" class="active">Contact</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+</nav>
+
+<div class="page-header">
+  <h1>HAMSE <span>MILEIN</span></h1>
+  <p>Koi bhi sawaal ho — hum yahan hain</p>
+</div>
+
+<section>
+  <div class="max-wrap">
+    <div class="contact-grid">
+
+      <!-- LEFT: Info -->
+      <div>
+        <div class="info-card">
+          <div class="info-icon">📍</div>
+          <div class="info-text">
+            <h4>PATA (Address)</h4>
+            <p>Shop No. 12, Civil Lines,<br>Prayagraj, Uttar Pradesh — 211001</p>
+          </div>
+        </div>
+
+        <div class="info-card">
+          <div class="info-icon">📞</div>
+          <div class="info-text">
+            <h4>PHONE</h4>
+            <a href="tel:+919876543210">+91 98765 43210</a><br>
+            <a href="tel:+911234567890">+91 12345 67890</a>
+          </div>
+        </div>
+
+        <div class="info-card">
+          <div class="info-icon">✉️</div>
+          <div class="info-text">
+            <h4>EMAIL</h4>
+            <a href="mailto:info@digizone.in">info@digizone.in</a>
+          </div>
+        </div>
+
+        <div class="info-card">
+          <div class="info-icon">🕐</div>
+          <div class="info-text">
+            <h4>OPENING HOURS</h4>
+            <table class="hours-table">
+              <tr><td>Monday – Friday</td><td>8:00 AM – 10:00 PM</td></tr>
+              <tr><td>Saturday</td><td>8:00 AM – 11:00 PM</td></tr>
+              <tr><td>Sunday</td><td>10:00 AM – 8:00 PM</td></tr>
+            </table>
+          </div>
+        </div>
+
+        <!-- Map placeholder -->
+        <div class="map-placeholder">
+          <div style="font-size:3rem;">🗺️</div>
+          <div class="map-address">Civil Lines, Prayagraj</div>
+          <p>Apne phone pe Google Maps open karein:</p>
+          <a href="https://maps.google.com/?q=Civil+Lines+Prayagraj" target="_blank"
+             style="color:var(--neon-cyan); font-family:'Orbitron',monospace; font-size:0.8rem; letter-spacing:1px;">
+            ▸ MAPS MEIN DEKHEIN
+          </a>
+        </div>
+      </div>
+
+      <!-- RIGHT: Form -->
+      <div class="contact-form">
+        <div class="form-title">📨 SANDESH BHEJEIN</div>
+
+        <div class="form-group">
+          <label>Aapka Naam</label>
+          <input type="text" id="name" placeholder="Jaise: Ramesh Kumar" />
+        </div>
+
+        <div class="form-group">
+          <label>Phone Number</label>
+          <input type="tel" id="phone" placeholder="+91 XXXXX XXXXX" />
+        </div>
+
+        <div class="form-group">
+          <label>Email (Optional)</label>
+          <input type="email" id="email" placeholder="aapka@email.com" />
+        </div>
+
+        <div class="form-group">
+          <label>Vishay (Subject)</label>
+          <select id="subject">
+            <option value="">— Chunein —</option>
+            <option>Internet / Browsing</option>
+            <option>Printing / Scanning</option>
+            <option>Gaming</option>
+            <option>Sarkari Seva</option>
+            <option>Private Cabin Booking</option>
+            <option>Kuch Aur</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Aapka Sandesh</label>
+          <textarea id="message" placeholder="Apni baat yahan likhein..."></textarea>
+        </div>
+
+        <button class="btn-submit" onclick="submitForm()">SANDESH BHEJEIN ▶</button>
+        <div class="success-msg" id="successMsg">✔ SANDESH PAHUNCH GAYA! HUM JALD SAMPARK KARENGE.</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">DIGI<span style="color:var(--accent)">ZONE</span></div>
+  <p style="color:rgba(200,230,245,0.5); font-size:0.9rem;">Prayagraj, Uttar Pradesh</p>
+  <ul class="footer-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="services.html">Services</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <p class="footer-copy">© 2025 DigiZone Cyber Cafe. All rights reserved.</p>
+</footer>
+
+<script>
+  const hamburger = document.getElementById('hamburger');
+  const navLinks = document.getElementById('navLinks');
+  hamburger.addEventListener('click', () => navLinks.classList.toggle('open'));
+
+  function submitForm() {
+    const name = document.getElementById('name').value.trim();
+    const phone = document.getElementById('phone').value.trim();
+    const message = document.getElementById('message').value.trim();
+
+    if (!name || !phone) {
+      alert('Kripya naam aur phone number zaroor bharein.');
+      return;
+    }
+
+    const btn = document.querySelector('.btn-submit');
+    btn.textContent = 'BHEJ RAHE HAIN...';
+    btn.disabled = true;
+
+    setTimeout(() => {
+      document.getElementById('successMsg').style.display = 'block';
+      btn.textContent = '✔ BHEJ DIYA';
+      btn.style.background = 'var(--neon-green)';
+      // Reset fields
+      ['name','phone','email','message'].forEach(id => document.getElementById(id).value = '');
+      document.getElementById('subject').selectedIndex = 0;
+    }, 1200);
+  }
+
+  // Animate info cards on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.style.opacity = '1'; e.target.style.transform = 'translateX(0)'; }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.info-card').forEach((el, i) => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateX(-20px)';
+    el.style.transition = `opacity 0.5s ${i * 0.1}s ease, transform 0.5s ${i * 0.1}s ease`;
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>

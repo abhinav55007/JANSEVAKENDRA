@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Services — DigiZone Cyber Cafe</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --neon-cyan: #00f5ff;
+      --neon-green: #39ff14;
+      --dark-bg: #050a0e;
+      --card-bg: #0a1520;
+      --text: #c8e6f5;
+      --accent: #ff6b35;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: var(--dark-bg);
+      color: var(--text);
+      font-family: 'Rajdhani', sans-serif;
+      overflow-x: hidden;
+    }
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,245,255,0.015) 2px, rgba(0,245,255,0.015) 4px);
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1rem 2rem;
+      background: rgba(5,10,14,0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(0,245,255,0.2);
+    }
+    .logo { font-family: 'Orbitron', monospace; font-size: 1.4rem; font-weight: 900; color: var(--neon-cyan); text-shadow: 0 0 20px var(--neon-cyan); letter-spacing: 2px; text-decoration: none; }
+    .logo span { color: var(--accent); }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a { color: var(--text); text-decoration: none; font-size: 1rem; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; transition: color 0.3s, text-shadow 0.3s; }
+    .nav-links a:hover, .nav-links a.active { color: var(--neon-cyan); text-shadow: 0 0 10px var(--neon-cyan); }
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; padding: 5px; }
+    .hamburger span { display: block; width: 25px; height: 2px; background: var(--neon-cyan); transition: all 0.3s; }
+
+    /* PAGE HEADER */
+    .page-header {
+      padding: 8rem 2rem 4rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .page-header::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: linear-gradient(rgba(0,245,255,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(0,245,255,0.04) 1px, transparent 1px);
+      background-size: 50px 50px;
+    }
+    .page-header h1 {
+      font-family: 'Orbitron', monospace;
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 900;
+      position: relative;
+    }
+    .page-header h1 span { color: var(--neon-cyan); text-shadow: 0 0 20px var(--neon-cyan); }
+    .page-header p { position: relative; margin-top: 1rem; color: rgba(200,230,245,0.6); font-size: 1.1rem; }
+
+    /* SECTION */
+    section { padding: 4rem 2rem; }
+    .section-title {
+      font-family: 'Orbitron', monospace;
+      font-size: clamp(1.3rem, 2.5vw, 1.8rem);
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      color: white;
+    }
+    .section-title span { color: var(--neon-cyan); }
+    .section-line { width: 50px; height: 2px; background: var(--neon-cyan); margin-bottom: 2.5rem; box-shadow: 0 0 10px var(--neon-cyan); }
+    .max-wrap { max-width: 1100px; margin: 0 auto; }
+
+    /* SERVICE BLOCKS */
+    .service-block {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+      align-items: center;
+      margin-bottom: 4rem;
+      background: var(--card-bg);
+      border: 1px solid rgba(0,245,255,0.1);
+      padding: 3rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .service-block::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 3px;
+      background: linear-gradient(90deg, var(--neon-cyan), transparent);
+    }
+    .service-block.reverse { direction: rtl; }
+    .service-block.reverse > * { direction: ltr; }
+
+    .service-icon-big {
+      font-size: 5rem;
+      text-align: center;
+      filter: drop-shadow(0 0 20px rgba(0,245,255,0.4));
+    }
+    .service-info h3 {
+      font-family: 'Orbitron', monospace;
+      font-size: 1.3rem;
+      color: white;
+      margin-bottom: 1rem;
+      letter-spacing: 1px;
+    }
+    .service-info p { color: rgba(200,230,245,0.65); line-height: 1.7; margin-bottom: 1rem; font-size: 1rem; }
+    .tag-list { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
+    .tag {
+      background: rgba(0,245,255,0.08);
+      border: 1px solid rgba(0,245,255,0.2);
+      color: var(--neon-cyan);
+      font-size: 0.75rem;
+      letter-spacing: 1px;
+      padding: 0.3rem 0.8rem;
+      font-family: 'Orbitron', monospace;
+    }
+
+    /* PRICING TABLE */
+    .price-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.95rem;
+    }
+    .price-table th {
+      background: rgba(0,245,255,0.1);
+      color: var(--neon-cyan);
+      font-family: 'Orbitron', monospace;
+      font-size: 0.75rem;
+      letter-spacing: 2px;
+      padding: 1rem;
+      text-align: left;
+      border-bottom: 1px solid rgba(0,245,255,0.2);
+    }
+    .price-table td {
+      padding: 1rem;
+      border-bottom: 1px solid rgba(0,245,255,0.05);
+      color: rgba(200,230,245,0.8);
+    }
+    .price-table tr:hover td { background: rgba(0,245,255,0.03); }
+    .price-highlight { color: var(--neon-green) !important; font-weight: 600; }
+
+    /* BUTTONS */
+    .btn-primary {
+      background: var(--neon-cyan);
+      color: var(--dark-bg);
+      border: none;
+      padding: 0.85rem 2rem;
+      font-family: 'Orbitron', monospace;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      cursor: pointer;
+      clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+      transition: all 0.3s;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .btn-primary:hover { background: var(--neon-green); box-shadow: 0 0 30px rgba(57,255,20,0.5); transform: translateY(-2px); }
+
+    /* FOOTER */
+    footer { background: var(--card-bg); border-top: 1px solid rgba(0,245,255,0.1); padding: 3rem 2rem 1.5rem; text-align: center; }
+    .footer-logo { font-family: 'Orbitron', monospace; font-size: 1.5rem; font-weight: 900; color: var(--neon-cyan); text-shadow: 0 0 15px var(--neon-cyan); margin-bottom: 1rem; }
+    .footer-links { display: flex; justify-content: center; gap: 2rem; list-style: none; margin: 1rem 0; flex-wrap: wrap; }
+    .footer-links a { color: rgba(200,230,245,0.6); text-decoration: none; font-size: 0.9rem; transition: color 0.3s; }
+    .footer-links a:hover { color: var(--neon-cyan); }
+    .footer-copy { color: rgba(200,230,245,0.3); font-size: 0.8rem; margin-top: 1.5rem; letter-spacing: 1px; }
+
+    @media (max-width: 768px) {
+      .hamburger { display: flex; }
+      .nav-links { position: fixed; top: 60px; left: 0; right: 0; background: rgba(5,10,14,0.98); flex-direction: column; align-items: center; padding: 2rem; gap: 1.5rem; border-bottom: 1px solid rgba(0,245,255,0.2); transform: translateY(-110%); transition: transform 0.3s; }
+      .nav-links.open { transform: translateY(0); }
+      .service-block { grid-template-columns: 1fr; padding: 2rem; gap: 1.5rem; }
+      .service-block.reverse { direction: ltr; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="logo">DIGI<span>ZONE</span></a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="services.html" class="active">Services</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger"><span></span><span></span><span></span></button>
+</nav>
+
+<div class="page-header">
+  <h1>HAMARI <span>SERVICES</span></h1>
+  <p>Har digital zaroorat ke liye ek hi jagah — DigiZone</p>
+</div>
+
+<section>
+  <div class="max-wrap">
+
+    <!-- Internet -->
+    <div class="service-block">
+      <div class="service-icon-big">🌐</div>
+      <div class="service-info">
+        <h3>INTERNET BROWSING</h3>
+        <p>100 Mbps fibre broadband ke saath super-fast internet experience karo. HD streaming, video calling, downloads — sab bilkul smooth.</p>
+        <p>Har system pe latest Chrome, Firefox aur Edge browser available hai. Private browsing mode bhi available.</p>
+        <div class="tag-list">
+          <span class="tag">100 MBPS</span>
+          <span class="tag">PRIVATE MODE</span>
+          <span class="tag">ALL BROWSERS</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Print/Scan -->
+    <div class="service-block reverse">
+      <div class="service-icon-big">🖨️</div>
+      <div class="service-info">
+        <h3>PRINT, SCAN & PHOTOCOPY</h3>
+        <p>Color aur black-white printing, A4/A3 size support, scanning, photocopy aur lamination — sab yahan milega.</p>
+        <p>Form bharne mein madad bhi milti hai. Direct USB/pen drive se bhi print kar sakte hain.</p>
+        <div class="tag-list">
+          <span class="tag">COLOR PRINT</span>
+          <span class="tag">A4 / A3</span>
+          <span class="tag">LAMINATION</span>
+          <span class="tag">SCAN</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Gaming -->
+    <div class="service-block">
+      <div class="service-icon-big">🎮</div>
+      <div class="service-info">
+        <h3>GAMING ZONE</h3>
+        <p>High-performance PCs pe PUBG, GTA, Free Fire, FIFA aur 100+ games khelo. Gaming headphones aur mechanical keyboards available hain.</p>
+        <p>Weekend pe mini-tournaments bhi hote hain. Winner ko free hours milte hain!</p>
+        <div class="tag-list">
+          <span class="tag">PUBG</span>
+          <span class="tag">FREE FIRE</span>
+          <span class="tag">GTA V</span>
+          <span class="tag">TOURNAMENTS</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Govt Services -->
+    <div class="service-block reverse">
+      <div class="service-icon-big">📋</div>
+      <div class="service-info">
+        <h3>SARKARI SEVA & FORMS</h3>
+        <p>Aadhaar update, PAN card, passport form, railway booking, bijli bill, water bill — sab sarkari kaam yahan hota hai.</p>
+        <p>Hamare trained staff aapki poori madad karenge. Document ready karke laao — baaki hum sambhaalenge.</p>
+        <div class="tag-list">
+          <span class="tag">AADHAAR</span>
+          <span class="tag">PAN CARD</span>
+          <span class="tag">PASSPORT</span>
+          <span class="tag">RAILWAY</span>
+          <span class="tag">BILL PAY</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pricing Table -->
+    <div style="margin-top:3rem;">
+      <h2 class="section-title">COMPLETE <span>PRICE LIST</span></h2>
+      <div class="section-line"></div>
+      <div style="background:var(--card-bg); border:1px solid rgba(0,245,255,0.15); overflow-x:auto;">
+        <table class="price-table">
+          <thead>
+            <tr>
+              <th>SERVICE</th>
+              <th>DETAILS</th>
+              <th>RATE</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Internet (Basic)</td><td>Normal speed, 1 hour</td><td class="price-highlight">₹20</td></tr>
+            <tr><td>Internet (Standard)</td><td>High speed, 1 hour</td><td class="price-highlight">₹40</td></tr>
+            <tr><td>Internet (Gaming/Premium)</td><td>Ultra speed + gaming PC</td><td class="price-highlight">₹60</td></tr>
+            <tr><td>B&W Printing</td><td>Per page (A4)</td><td class="price-highlight">₹2</td></tr>
+            <tr><td>Color Printing</td><td>Per page (A4)</td><td class="price-highlight">₹10</td></tr>
+            <tr><td>Scanning</td><td>Per page</td><td class="price-highlight">₹5</td></tr>
+            <tr><td>Photocopy</td><td>Per page (B&W)</td><td class="price-highlight">₹1</td></tr>
+            <tr><td>Lamination</td><td>Per page (A4)</td><td class="price-highlight">₹15</td></tr>
+            <tr><td>Private Cabin</td><td>1 hour (internet included)</td><td class="price-highlight">₹80</td></tr>
+            <tr><td>Sarkari Form Help</td><td>Per form (form + print)</td><td class="price-highlight">₹50 se</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div style="text-align:center; margin-top:3rem;">
+      <a href="contact.html" class="btn-primary">HAMSE SAMPARK KAREIN</a>
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">DIGI<span style="color:var(--accent)">ZONE</span></div>
+  <p style="color:rgba(200,230,245,0.5); font-size:0.9rem;">Prayagraj, Uttar Pradesh</p>
+  <ul class="footer-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="services.html">Services</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <p class="footer-copy">© 2025 DigiZone Cyber Cafe. All rights reserved.</p>
+</footer>
+
+<script>
+  const hamburger = document.getElementById('hamburger');
+  const navLinks = document.getElementById('navLinks');
+  hamburger.addEventListener('click', () => navLinks.classList.toggle('open'));
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.style.opacity = '1'; e.target.style.transform = 'translateY(0)'; }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.service-block').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(30px)';
+    el.style.transition = 'opacity 0.7s ease, transform 0.7s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
